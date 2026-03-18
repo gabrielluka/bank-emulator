@@ -1,5 +1,4 @@
 import { ACCOUNT } from "../data/mockData";
-import SecurityAwareness from "./SecurityAwareness";
 
 const formatCurrency = (amount) =>
   new Intl.NumberFormat("pt-BR", {
@@ -34,8 +33,6 @@ export default function Dashboard({ onLogout }) {
           </div>
         </section>
 
-        {/* Conscientização de Segurança */}
-        <SecurityAwareness />
       </main>
     </div>
   );
