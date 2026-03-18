@@ -11,13 +11,13 @@ export default function Login({ onLogin }) {
     e.preventDefault();
     setError("");
 
-    // Validate empty fields
+    // Validar campos vazios
     if (!username.trim() || !password.trim()) {
-      triggerError("Please fill in both fields.");
+      triggerError("Por favor, preencha ambos os campos.");
       return;
     }
 
-    // Check credentials
+    // Verificar credenciais
     if (
       username === DEMO_CREDENTIALS.username &&
       password === DEMO_CREDENTIALS.password
@@ -26,7 +26,7 @@ export default function Login({ onLogin }) {
       localStorage.setItem("loginTime", new Date().toISOString());
       onLogin();
     } else {
-      triggerError("Invalid username or password. Try demo_user / demo_pass");
+      triggerError("Usuário ou senha inválidos. Tente manu / manu123");
     }
   };
 
@@ -40,18 +40,18 @@ export default function Login({ onLogin }) {
     <div className="login-page">
       <div className={`login-card ${shaking ? "shake" : ""}`}>
         <div className="login-header">
-          <div className="login-logo">S</div>
-          <h1>SimuBank</h1>
-          <p className="login-subtitle">Educational Banking Simulator</p>
+          <div className="login-logo">M</div>
+          <h1>ManuBank</h1>
+          <p className="login-subtitle">Simulador Bancário Educacional</p>
         </div>
 
         <form onSubmit={handleSubmit} className="login-form">
           <div className="form-group">
-            <label htmlFor="username">Username</label>
+            <label htmlFor="username">Usuário</label>
             <input
               id="username"
               type="text"
-              placeholder="Enter username"
+              placeholder="Digite o usuário"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               autoComplete="off"
@@ -59,11 +59,11 @@ export default function Login({ onLogin }) {
           </div>
 
           <div className="form-group">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">Senha</label>
             <input
               id="password"
               type="password"
-              placeholder="Enter password"
+              placeholder="Digite a senha"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               autoComplete="off"
@@ -73,12 +73,12 @@ export default function Login({ onLogin }) {
           {error && <div className="error-message">{error}</div>}
 
           <button type="submit" className="login-btn">
-            Log In
+            Entrar
           </button>
         </form>
 
         <div className="login-hint">
-          <strong>Demo credentials:</strong> demo_user / demo_pass
+          <strong>Credenciais:</strong> manu / manu123
         </div>
       </div>
     </div>

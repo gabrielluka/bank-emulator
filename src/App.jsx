@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import Banner from "./components/Banner";
+
 import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 
@@ -23,7 +23,6 @@ export default function App() {
 
   return (
     <div className="app">
-      <Banner />
       {isAuthenticated ? (
         <Dashboard onLogout={handleLogout} />
       ) : (
